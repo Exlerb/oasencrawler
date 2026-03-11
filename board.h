@@ -18,6 +18,7 @@ public:
     TileType getTile(int x, int y) const { return grid[x][y]; }
     void clearTile(int x, int y);
     void reset();
+    int countRemainingRelics() const;
 
 private:
     TileType grid[SIZE][SIZE];

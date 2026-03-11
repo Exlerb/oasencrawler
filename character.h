@@ -21,7 +21,7 @@ public:
     int getRelics() const { return relics; }
     int getX() const { return x; }
     int getY() const { return y; }
-
+    void increaseMaxHp() { maxHp++; hp++; };
     int getAttack() const { return attack + (hasSword ? 2 : 0); }
     int getRanged() const { return ranged + (hasBow ? 2 : 0); }
     int getArmor() const { return armor + (hasArmor ? 2 : 0); }

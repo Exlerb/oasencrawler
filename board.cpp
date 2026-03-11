@@ -55,3 +55,13 @@ void Board::clearTile(int x, int y) {
 }
 
 void Board::reset() { generateBoard(); }
+
+int Board::countRemainingRelics() const {
+    int count = 0;
+    for(int y = 0; y < SIZE; y++) {
+        for(int x = 0; x < SIZE; x++) {
+            if(grid[x][y] == TileType::RELIC) count++;
+        }
+    }
+    return count;
+}

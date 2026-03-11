@@ -39,10 +39,11 @@ void showStatus(const Character& player, const vector<Enemy>& enemies) {
     cout << "\n Enemies: " << enemies.size() << "\n";
 }
 
-void processWell(Character& player) {
-    int r = rand() % 6;
-    if(r < 3) { player.heal(1); player.findItem(r); }
-    else { player.heal(2); cout << "Well heals 2 HP!\n"; }
+void processWell(Character& player, Board& board) {
+    int r = rand() % (4 + board.difficulty);
+    if(r < 2) { player.heal(1); player.findItem(r); cout << "+1 HP\n"; }
+    else if(r < (3 + board.difficulty)) { player.heal(2); cout << "Well heals 2 HP!\n"; }
+    else {player.increaseMaxHp(); cout << "Well grants +1 max HP!\n"; }
 }
 
 bool isInRange(int fromX, int fromY, int toX, int toY, bool hasBow) {
@@ -133,7 +134,7 @@ int main() {
                             if(rand() % 6 == 0) { player.takeDamage(2); cout << "Trap! -2 HP\n"; }
                             else cout << "Trap triggers...\n";
                             board.clearTile(player.getX(), player.getY()); break;
-                        case TileType::WELL: processWell(player); board.clearTile(player.getX(), player.getY()); break;
+                        case TileType::WELL: processWell(player, board); board.clearTile(player.getX(), player.getY()); break;
                         case TileType::RELIC: player.addRelic(); cout << "Relic found!\n"; board.clearTile(player.getX(), player.getY()); break;
                         default: break;
                     }
@@ -151,7 +152,7 @@ int main() {
         enemies.erase(remove_if(enemies.begin(), enemies.end(),
             [](const Enemy& e) { return e.getHp() <= 0; }), enemies.end());
 
-        if(board.getBoardRelics() == 0) {
+        if(board.countRemainingRelics() == 0) {
             cout << "\n=== NEW ROUND - Difficulty increases ===\n";
             Board::difficulty++;
             board.reset();
