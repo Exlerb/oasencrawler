@@ -1,0 +1,109 @@
+@startuml
+' Theme und Stil
+skinparam class {
+    BackgroundColor White
+    BorderColor Black
+    ArrowColor Black
+}
+
+' Enum TileType
+enum TileType {
+    EMPTY
+    TRAP
+    WELL
+    RELIC
+}
+
+' Board Klasse
+class Board {
+    - grid: TileType[5][5]
+    - boardRelics: int
+    + SIZE: int
+    + difficulty: int
+    + Board()
+    + getBoardRelics(): int
+    + getTile(x: int, y: int): TileType
+    + clearTile(x: int, y: int)
+    + reset()
+    - generateBoard()
+}
+
+' Character Klasse
+class Character {
+    - hp: int
+    - maxHp: int
+    - relics: int
+    - x: int
+    - y: int
+    - attack: int
+    - ranged: int
+    - armor: int
+    - hasSword: bool
+    - hasBow: bool
+    - hasArmor: bool
+    + Character(hp: int, relics: int, x: int, y: int)
+    + getHp(): int
+    + getMaxHp(): int
+    + getRelics(): int
+    + getX(): int
+    + getY(): int
+    + getAttack(): int
+    + getRanged(): int
+    + getArmor(): int
+    + moveUp()
+    + moveDown()
+    + moveLeft()
+    + moveRight()
+    + takeDamage(dmg: int)
+    + heal(amount: int)
+    + addRelic()
+    + findItem(itemType: int)
+    + hasItem(itemType: int): bool
+    + attackEnemy(enemies: vector<Enemy>&, range: int)
+}
+
+' Enemy Klasse
+class Enemy {
+    - x: int
+    - y: int
+    - hp: int
+    - dmg: int
+    - chasing: bool
+    + Enemy(x: int, y: int, difficulty: int)
+    + getX(): int
+    + getY(): int
+    + getHp(): int
+    + isChasing(): bool
+    + startChasing()
+    + moveTowards(player: Character&, enemies: vector<Enemy>&): bool
+    + moveRandom(enemies: vector<Enemy>&): bool
+    + takeDamage(dmg: int)
+    + attack(player: Character&)
+    - isTileFree(tx: int, ty: int, player: Character&, enemies: vector<Enemy>&): bool
+    - isTileFree(tx: int, ty: int, enemies: vector<Enemy>&): bool
+}
+
+' Globale Funktionen (als zusammenfassende Box)
+class "Globale Funktionen" as Global {
+    + printBoard(board: Board&, player: Character&, enemies: vector<Enemy>&)
+    + showStatus(player: Character&, enemies: vector<Enemy>&)
+    + processWell(player: Character&)
+    + isInRange(fromX: int, fromY: int, toX: int, toY: int, hasBow: bool): bool
+    + isPlayerDetected(enemy: Enemy&, player: Character&): bool
+    + processEnemies(enemies: vector<Enemy>&, player: Character&)
+    + spawnEnemies(enemies: vector<Enemy>&, player: Character&)
+}
+
+' Beziehungen
+Board *-down- TileType : verwendet
+Character -right-> Enemy : attack
+Enemy -left-> Character : _
+Enemy -up-> Board : nutzt SIZE
+
+' Notizen
+note top of Board : 5x5 Spielfeld\nmit zufälliger Generierung
+note right of Character : Items:\nSchwert (+2 Angriff)\nBogen (+2 Reichweite)\nRüstung (+2 Armor)
+note bottom of Enemy : Sichtweite: 5x5 Diamant\nChasing Mode nach Entdeckung
+note right of Global : Spiellogik\nHauptschleife in main()
+
+@enduml
