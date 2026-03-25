@@ -49,7 +49,14 @@ void processWell(Character& player, Board& board) {
 bool isInRange(int fromX, int fromY, int toX, int toY, bool hasBow) {
     int dx = toX - fromX, dy = toY - fromY;
     if(!hasBow) {
-        const int range[5][5] = {{0,0,1,0,0},{0,1,1,1,0},{1,1,1,1,1},{0,1,1,1,0},{0,0,1,0,0}};
+        const int range[5][5] = 
+        {
+        {0,0,1,0,0},
+        {0,1,1,1,0},
+        {1,1,1,1,1},
+        {0,1,1,1,0},
+        {0,0,1,0,0}}
+        ;
         int idx = dx+2, idy = dy+2;
         if(idx<0||idx>4||idy<0||idy>4) return false;
         return range[idx][idy] == 1;

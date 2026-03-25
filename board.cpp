@@ -12,7 +12,7 @@ Board::Board() {
 void Board::generateBoard() {
     boardRelics = 0;
     bool wellPlaced = false;
-
+    
     for(int y = 0; y < SIZE; y++) {
         for(int x = 0; x < SIZE; x++) {
             int r = rand() % 100;  // 0-99 for percentages

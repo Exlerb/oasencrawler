@@ -21,10 +21,10 @@ public:
     int getRelics() const { return relics; }
     int getX() const { return x; }
     int getY() const { return y; }
-    void increaseMaxHp() { maxHp++; hp++; };
-    int getAttack() const { return attack + (hasSword ? 2 : 0); }
-    int getRanged() const { return ranged + (hasBow ? 2 : 0); }
-    int getArmor() const { return armor + (hasArmor ? 2 : 0); }
+    void inline increaseMaxHp() { maxHp++; hp++; };
+    int inline getAttack() const { return attack + (hasSword ? 2 : 0); }
+    int inline getRanged() const { return ranged + (hasBow ? 2 : 0); }
+    int inline getArmor() const { return armor + (hasArmor ? 2 : 0); }
 
     void moveUp() { if(y > 0) y--; }
     void moveDown() { if(y < 4) y++; }
